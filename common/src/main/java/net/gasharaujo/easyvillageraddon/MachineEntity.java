@@ -59,7 +59,7 @@ public final class MachineEntity extends VersionedMachineEntity implements net.m
             ItemStack removed = hasVillager() ? removeVillager() : new ItemStack(removeWorkstation());
             invalidateCatalog();
             if (held.isEmpty()) player.setItemInHand(hand, removed);
-            else if (!player.getInventory().add(removed)) player.drop(removed, false);
+            else if (!player.getInventory().add(removed)) Platform.drop(player, removed);
             level.playSound(null, worldPosition, net.minecraft.sounds.SoundEvents.VILLAGER_CELEBRATE, net.minecraft.sounds.SoundSource.BLOCKS, 1F, 1F);
             return;
         }

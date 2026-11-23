@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "GCG",
+    "WAW"
+  ],
+  "key": {
+    "G": "minecraft:glass_pane",
+    "C": "easy_villagers:converter",
+    "W": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "items": "minecraft:potion",
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:long_weakness"
+        }
+      },
+      "strict": false
+    },
+    "A": "minecraft:golden_apple"
+  },
+  "result": {
+    "id": "gashs_easy_villager_addon:desneuralizer",
+    "count": 1
+  }
+}

@@ -66,4 +66,8 @@ public final class Platform {
         }
         return factories;
     }
+
+    public static void drop(net.minecraft.world.entity.player.Player player, ItemStack stack) {
+        player.drop(stack, false);
+    }
 }

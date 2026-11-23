@@ -66,4 +66,15 @@ abstract class VersionedScreen extends AbstractContainerScreen<MachineMenu> {
         public void tooltip(net.minecraft.world.item.ItemStack stack, int x, int y) { graphics.setTooltipForNextFrame(font, stack, x, y); }
         public void tooltip(net.minecraft.network.chat.Component text, int x, int y) { graphics.setTooltipForNextFrame(font, font.split(text, Math.max(80, Math.min(240, VersionedScreen.this.width - 20))), x, y); }
     }
+
+    protected static final int ESCAPE = org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE;
+    protected static final int TAB = org.lwjgl.glfw.GLFW.GLFW_KEY_TAB;
+    protected static final int ENTER = org.lwjgl.glfw.GLFW.GLFW_KEY_ENTER;
+    protected static final int KEYPAD_ENTER = org.lwjgl.glfw.GLFW.GLFW_KEY_KP_ENTER;
+    protected static final int DOWN = org.lwjgl.glfw.GLFW.GLFW_KEY_DOWN;
+    protected static final int UP = org.lwjgl.glfw.GLFW.GLFW_KEY_UP;
+
+    protected void replaceScreen(net.minecraft.client.gui.screens.Screen screen) {
+        minecraft.setScreen(screen);
+    }
 }

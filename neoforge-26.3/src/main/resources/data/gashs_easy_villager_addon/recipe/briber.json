@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "GTG",
+    "EEE"
+  ],
+  "key": {
+    "G": "minecraft:glass_pane",
+    "T": "easy_villagers:trader",
+    "E": "minecraft:emerald"
+  },
+  "result": {
+    "id": "gashs_easy_villager_addon:briber",
+    "count": 1
+  }
+}

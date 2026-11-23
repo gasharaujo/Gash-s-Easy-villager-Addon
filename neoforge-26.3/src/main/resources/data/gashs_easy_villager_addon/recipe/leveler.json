@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "GZG",
+    "SXS"
+  ],
+  "key": {
+    "G": "minecraft:glass_pane",
+    "Z": "gashs_easy_villager_addon:advanced_trader",
+    "X": "gashs_easy_villager_addon:desneuralizer",
+    "S": "minecraft:slime_ball"
+  },
+  "result": {
+    "id": "gashs_easy_villager_addon:leveler",
+    "count": 1
+  }
+}

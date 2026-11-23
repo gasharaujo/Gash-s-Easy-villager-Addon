@@ -176,7 +176,7 @@ public final class MachineMenu extends MerchantMenu {
     private void returnPayments(Player player) {
         for (int i = 0; i < 2; i++) {
             ItemStack stack = trading.removeItemNoUpdate(i);
-            if (!stack.isEmpty() && !playerInventory.add(stack)) player.drop(stack, false);
+            if (!stack.isEmpty() && !playerInventory.add(stack)) Platform.drop(player, stack);
         }
         trading.updateSellItem();
     }

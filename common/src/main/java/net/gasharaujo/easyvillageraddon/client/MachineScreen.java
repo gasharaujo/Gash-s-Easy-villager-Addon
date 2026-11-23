@@ -10,7 +10,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
-import org.lwjgl.glfw.GLFW;
+
 import static net.gasharaujo.easyvillageraddon.client.VanillaUi.*;
 
 /** Each machine has its own compact layout. Only the Advanced Trader has trading slots. */
@@ -98,7 +98,7 @@ public final class MachineScreen extends VersionedScreen {
         if (menu.clientPane == pane) return;
         send(UiAction.PANE, pane); menu.setPane(pane); reopen();
     }
-    private void reopen() { switchingView = true; Minecraft.getInstance().setScreen(new MachineScreen(menu, inventory, title)); }
+    private void reopen() { switchingView = true; replaceScreen(new MachineScreen(menu, inventory, title)); }
     // View transitions retain the same inventory session and carried item.
     @Override public void removed() { if (!switchingView) super.removed(); }
     private void send(int action, int value) { UiNetwork.action(new UiAction(menu.containerId, action, value, action == UiAction.REMOVE_TARGET ? menu.state.targetsRevision : menu.state.revision)); }
@@ -279,11 +279,11 @@ public final class MachineScreen extends VersionedScreen {
         scroll = Math.max(0, Math.min(maxScroll(), scroll - (int) Math.signum(delta))); return true;
     }
     @Override protected int screenKey(int key, int modifiers) {
-        if (key == GLFW.GLFW_KEY_ESCAPE && menu.clientPane != 0) { pane(0); return 1; }
+        if (key == ESCAPE && menu.clientPane != 0) { pane(0); return 1; }
         if (search != null && search.isFocused()) {
             if (showSuggestions()) {
-                if (key == GLFW.GLFW_KEY_TAB || key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER) { complete(suggestion); return 1; }
-                if (key == GLFW.GLFW_KEY_DOWN || key == GLFW.GLFW_KEY_UP) { suggestion = Math.floorMod(suggestion + (key == GLFW.GLFW_KEY_DOWN ? 1 : -1), completions.size()); return 1; }
+                if (key == TAB || key == ENTER || key == KEYPAD_ENTER) { complete(suggestion); return 1; }
+                if (key == DOWN || key == UP) { suggestion = Math.floorMod(suggestion + (key == DOWN ? 1 : -1), completions.size()); return 1; }
             }
             return 2;
         }
