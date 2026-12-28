@@ -15,6 +15,24 @@ public final class VerificationClient {
     private static int stage, delay, age;
     private static boolean configured, completedSearch, searchStarted;
     public static void install() { NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> tick()); }
+    // Exercise the GUI item renderer used by ingredient lists, including the special renderer.
+    private static void previewTest(Minecraft mc) {
+        if (stage == 0) {
+            var id = net.minecraft.resources.Identifier.fromNamespaceAndPath("gashs_easy_villager_addon", "desneuralizer");
+            var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(id).getDefaultInstance();
+            if (item.isEmpty()) throw new AssertionError("Missing Desneuralizer");
+            mc.gui.setScreen(new net.minecraft.client.gui.screens.Screen(net.minecraft.network.chat.Component.literal("Preview")) {
+                @Override public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor graphics, int x, int y, float partial) {
+                    graphics.item(item, width / 2, height / 2);
+                    stage++;
+                }
+            });
+        } else if (stage >= 20) {
+            System.out.println("ADDON_DESNEURALIZER_PREVIEW_PASSED frames=" + stage);
+            mc.stop();
+        }
+    }
+
     private static void tick() {
         Minecraft mc = Minecraft.getInstance(); mc.gui.toastManager().clear();
         if (++age > 6000) { System.err.println("ADDON_CLIENT_UI_FAILED timeout stage=" + stage); mc.stop(); return; }
@@ -24,6 +42,10 @@ public final class VerificationClient {
         }
         if (stage >= 25) { if (delay > 0) delay--; else mc.stop(); return; }
         if (mc.player == null) return;
+        if (Boolean.getBoolean("addon.previewTest")) {
+            previewTest(mc);
+            return;
+        }
         if (stage >= 20 && stage < 25) {
             mc.player.setYRot(stage == 20 ? 180F : 135F);
             mc.player.setXRot(stage == 20 ? 12F : 25F);

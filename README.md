@@ -8,7 +8,7 @@ Dependência obrigatória: [Easy Villagers](https://github.com/henkelmax/easy-vi
 
 ## Estado do projeto
 
-Versão `1.0.2`, com quatro blocos e telas específicas:
+Versão `1.0.3`, com quatro blocos e telas específicas:
 
 - **Advanced Trader:** escolhe uma troca de um villager de nível 1 sem XP e repete
   o sorteio normal do Minecraft até encontrá-la. Preserva o conjunto completo

@@ -1,3 +1,11 @@
+# 1.0.3
+
+NeoForge 26.3 com loader 26.3.0.113. A prévia do Desneuralizer foi renderizada
+por 20 quadros no cliente com Easy Villagers 1.1.47. Em outro teste isolado,
+o filtro `@ea` permaneceu ativo no inventário durante 20 ticks com JEI
+31.24.0.132, Easy Villagers 1.1.49 e mezz_config 0.7.6.
+[Captura do JEI](../provas/jei-ea-26.3.png).
+
 # 1.0.2
 
 Os servidores de desenvolvimento com Easy Villagers passaram nas 387 verificações

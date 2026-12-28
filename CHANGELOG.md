@@ -1,3 +1,8 @@
+# 1.0.3
+
+- Corrige o crash ao renderizar o Desneuralizer no JEI no NeoForge 26.3.
+  O villager zumbi da prévia recebe um ID antes da renderização.
+
 # 1.0.2
 
 - Advanced Trader sem juros por padrão, com opções de demanda vanilla e aumento

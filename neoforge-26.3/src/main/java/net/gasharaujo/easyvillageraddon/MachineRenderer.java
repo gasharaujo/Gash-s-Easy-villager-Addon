@@ -35,7 +35,11 @@ public final class MachineRenderer extends TraderRendererBase<MachineEntity> {
         state.converter = machine.kind() == MachineKind.DESNEURALIZER;
         state.renderZombie = state.converter && minecraft.level != null;
         if (!state.renderZombie) return;
-        if (zombie == null || zombie.level() != minecraft.level) zombie = new ZombieVillager(EntityTypes.ZOMBIE_VILLAGER, minecraft.level);
+        if (zombie == null || zombie.level() != minecraft.level) {
+            zombie = new ZombieVillager(EntityTypes.ZOMBIE_VILLAGER, minecraft.level);
+            // The preview never joins the world, so it needs an ID for item model extraction.
+            zombie.setId(-1);
+        }
         if (zombieRenderer == null) zombieRenderer = new ZombieVillagerRenderer(createEntityRenderer());
         zombieRenderer.extractRenderState(zombie, state.zombie, partialTicks);
         state.zombie.lightCoords = getLightOrDefault(machine, state);
