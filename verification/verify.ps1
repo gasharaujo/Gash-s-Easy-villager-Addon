@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet('forge-1.20.1', 'neoforge-1.21.1', 'neoforge-26.1.2')]
+    [ValidateSet('forge-1.20.1', 'neoforge-1.21.1', 'neoforge-26.1.2', 'neoforge-26.3')]
     [string]$Target
 )
 

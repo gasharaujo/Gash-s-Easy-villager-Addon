@@ -1,3 +1,9 @@
+# 1.0.2
+
+- Advanced Trader sem juros por padrão, com opções de demanda vanilla e aumento
+  de uma esmeralda por dia de uso da oferta.
+- A base dos blocos usa a textura do piso.
+
 # 1.0.1
 
 - Corrige o visual do Briber para usar o Incubator com piso de esmeralda e

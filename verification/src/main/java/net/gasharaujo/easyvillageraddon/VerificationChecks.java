@@ -95,6 +95,27 @@ public final class VerificationChecks {
         offer.increaseUses();
         ticks(machine, 1);
         check(offer.getUses() == 0, "Advanced Trader resets uses");
+        var pricing = VerificationMod.testOffer(new ItemStack(Items.DIAMOND), new ItemStack(Items.EMERALD));
+        for (int i = 0; i < pricing.getMaxUses(); i++) pricing.increaseUses();
+        pricing.updateDemand();
+        var original = TradeInterest.config;
+        try {
+            TradeInterest.config = () -> TradeInterest.VANILLA;
+            check(Platform.unlimited(pricing, v).getDemand() > 0, "Vanilla preserves demand");
+            TradeInterest.config = () -> TradeInterest.ZERO;
+            actual.set(0, Platform.unlimited(pricing, v));
+            check(actual.get(0).getDemand() == 0, "Zero clears old demand");
+            TradeInterest.config = () -> TradeInterest.REDUCED;
+            machine.recordTrade(actual.get(0));
+            machine.recordTrade(actual.get(0));
+            check(machine.surcharge(0) == 0, "No immediate surcharge");
+            machine.advanceDay(machine.interestDay + 1);
+            check(machine.surcharge(0) == 1, "One emerald for two trades");
+            machine.advanceDay(machine.interestDay + 1);
+            check(machine.surcharge(0) == 1, "Idle day adds nothing");
+        } finally {
+            TradeInterest.config = original;
+        }
         check(machine.select(VerificationMod.testOffer(new ItemStack(Items.BEDROCK), new ItemStack(Items.BEDROCK))), "Unattainable test target starts a bounded natural search");
         ticks(machine, 1);
         check(machine.enabled && machine.attempts == 32, "Advanced Trader retains 32 natural attempts per tick");

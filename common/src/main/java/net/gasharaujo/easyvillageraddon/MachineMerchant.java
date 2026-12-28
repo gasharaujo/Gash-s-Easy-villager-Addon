@@ -27,7 +27,10 @@ final class MachineMerchant implements Merchant {
         var villager = machine.getVillagerEntity();
         if (villager == null) return;
         villager.setTradingPlayer(player);
-        try { villager.notifyTrade(offer); }
+        try {
+            villager.notifyTrade(offer);
+            machine.recordTrade(offer);
+        }
         finally { villager.setTradingPlayer(null); }
         machine.saveVillagerEntity(); machine.setChanged();
     }

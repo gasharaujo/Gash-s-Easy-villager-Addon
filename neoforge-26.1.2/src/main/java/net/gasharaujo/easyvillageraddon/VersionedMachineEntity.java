@@ -18,6 +18,8 @@ abstract class VersionedMachineEntity extends TraderTileentityBase {
     protected int targetLevel = 1;
     protected int bribeTicks;
     protected int attempts;
+    protected long interestDay = -1;
+    protected int[] surcharges = new int[0];
     protected boolean enabled;
 
     VersionedMachineEntity(BlockPos pos, BlockState state) {
@@ -32,6 +34,8 @@ abstract class VersionedMachineEntity extends TraderTileentityBase {
         if (!targetCostA.isEmpty()) out.store("TargetCostA", ItemStack.CODEC, targetCostA);
         if (!targetCostB.isEmpty()) out.store("TargetCostB", ItemStack.CODEC, targetCostB);
         out.putInt("TargetLevel", targetLevel); out.putInt("BribeTicks", bribeTicks);
+        out.putLong("InterestDay", interestDay);
+        out.putIntArray("Surcharges", surcharges);
         out.putInt("Attempts", attempts); out.putBoolean("Enabled", enabled);
     }
     @Override protected void loadAdditional(net.minecraft.world.level.storage.ValueInput in) {
@@ -45,6 +49,8 @@ abstract class VersionedMachineEntity extends TraderTileentityBase {
         targetCostB = in.read("TargetCostB", ItemStack.CODEC).orElse(ItemStack.EMPTY);
         targetLevel = Math.max(1, Math.min(5, in.getIntOr("TargetLevel", 1)));
         bribeTicks = Math.max(0, Math.min(399, in.getIntOr("BribeTicks", 0)));
+        interestDay = in.getLongOr("InterestDay", -1);
+        surcharges = in.getIntArray("Surcharges").orElseGet(() -> new int[0]);
         attempts = in.getIntOr("Attempts", 0); enabled = in.getBooleanOr("Enabled", false);
     }
     @Override public void preRemoveSideEffects(BlockPos pos, BlockState state) {

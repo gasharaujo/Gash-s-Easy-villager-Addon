@@ -41,9 +41,14 @@ public final class Platform {
         scratch.setPos(v.position());
         v.getOffers().addAll(scratch.getOffers());
     }
+    static long tradeDay(net.minecraft.world.level.Level level) {
+        return level.getOverworldClockTime() / 24000L;
+    }
+
     static MerchantOffer unlimited(MerchantOffer offer, EasyVillagerEntity villager) {
         var ops = villager.registryAccess().createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE);
         var tag = (net.minecraft.nbt.CompoundTag) MerchantOffer.CODEC.encodeStart(ops, offer).getOrThrow();
+        if (TradeInterest.config.get() != TradeInterest.VANILLA) tag.putInt("demand", 0);
         tag.putInt("maxUses", Integer.MAX_VALUE); tag.putInt("uses", 0);
         return MerchantOffer.CODEC.parse(ops, tag).getOrThrow();
     }

@@ -1,6 +1,7 @@
 {
   "parent": "easy_villagers:block/incubator",
   "textures": {
+    "2": "minecraft:block/emerald_block",
     "back": "minecraft:block/emerald_block",
     "front": "minecraft:block/emerald_block"
   }

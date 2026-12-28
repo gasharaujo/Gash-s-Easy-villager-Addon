@@ -18,6 +18,8 @@ jobs:
             java: '21'
           - project: neoforge-26.1.2
             java: '25'
+          - project: neoforge-26.3
+            java: '25'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4

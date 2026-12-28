@@ -1,3 +1,14 @@
+# 1.0.2
+
+Os servidores de desenvolvimento com Easy Villagers passaram nas 387 verificações
+por plataforma (Forge 1.20.1, NeoForge 1.21.1, 26.1.2 e 26.3). A suíte inclui
+a preservação da demanda em VANILLA, a remoção em ZERO e duas compras no mesmo
+dia seguidas de um dia ocioso em REDUCED. Execute `./verification/verify.ps1`
+com o nome do diretório da plataforma como argumento.
+
+A conferência de texturas resolve os modelos herdados do Easy Villagers nos
+arquivos JAR. A renderização no cliente e o modpack LostLabs ficaram sem teste.
+
 # Verificação em 14/10/2026
 
 Versão atual: `1.0.1`.

@@ -1,3 +1,6 @@
 {
-  "parent": "easy_villagers:block/converter"
+  "parent": "easy_villagers:block/converter",
+  "textures": {
+    "2": "minecraft:block/mossy_cobblestone"
+  }
 }

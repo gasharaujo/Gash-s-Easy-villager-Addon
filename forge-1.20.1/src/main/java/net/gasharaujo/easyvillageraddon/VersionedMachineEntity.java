@@ -18,6 +18,8 @@ abstract class VersionedMachineEntity extends TraderTileentityBase {
     protected int targetLevel = 1;
     protected int bribeTicks;
     protected int attempts;
+    protected long interestDay = -1;
+    protected int[] surcharges = new int[0];
     protected boolean enabled;
 
     VersionedMachineEntity(BlockPos pos, BlockState state) {
@@ -39,6 +41,8 @@ abstract class VersionedMachineEntity extends TraderTileentityBase {
         if (!targetCostA.isEmpty()) tag.put("TargetCostA", targetCostA.save(new net.minecraft.nbt.CompoundTag()));
         if (!targetCostB.isEmpty()) tag.put("TargetCostB", targetCostB.save(new net.minecraft.nbt.CompoundTag()));
         tag.putInt("TargetLevel", targetLevel); tag.putInt("BribeTicks", bribeTicks);
+        tag.putLong("InterestDay", interestDay);
+        tag.putIntArray("Surcharges", surcharges);
         tag.putInt("Attempts", attempts); tag.putBoolean("Enabled", enabled);
     }
     @Override public void load(net.minecraft.nbt.CompoundTag tag) {
@@ -53,6 +57,8 @@ abstract class VersionedMachineEntity extends TraderTileentityBase {
         targetCostB = ItemStack.of(tag.getCompound("TargetCostB"));
         targetLevel = Math.max(1, Math.min(5, tag.getInt("TargetLevel")));
         bribeTicks = Math.max(0, Math.min(399, tag.getInt("BribeTicks")));
+        interestDay = tag.contains("InterestDay") ? tag.getLong("InterestDay") : -1;
+        surcharges = tag.getIntArray("Surcharges");
         attempts = tag.getInt("Attempts"); enabled = tag.getBoolean("Enabled");
     }
     private static UUID parseOwner(String text) {

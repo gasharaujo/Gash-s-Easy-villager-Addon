@@ -111,8 +111,12 @@ public final class MachineMenu extends MerchantMenu {
         if (machine == null || machine.getVillagerEntity() == null) return;
         var v = machine.getVillagerEntity();
         int reputation = v.getPlayerReputation(playerInventory.player);
+        if (machine.kind() == MachineKind.ADVANCED_TRADER && TradeInterest.config.get() == TradeInterest.REDUCED)
+            machine.advanceDay(Platform.tradeDay(machine.getLevel()));
+        int index = 0;
         for (var offer : v.getOffers()) {
             offer.resetSpecialPriceDiff();
+            offer.addToSpecialPriceDiff(machine.surcharge(index++));
             offer.addToSpecialPriceDiff(-net.minecraft.util.Mth.floor(reputation * offer.getPriceMultiplier()));
             var hero = playerInventory.player.getEffect(net.minecraft.world.effect.MobEffects.HERO_OF_THE_VILLAGE);
             if (hero != null) offer.addToSpecialPriceDiff(-Math.max(1, (int) Math.floor((0.3 + 0.0625 * hero.getAmplifier()) * offer.getBaseCostA().getCount())));

@@ -135,10 +135,17 @@ public final class MachineEntity extends VersionedMachineEntity implements net.m
         else if (v.isBaby()) { advanceAge(); setChanged(); }
         if (kind() == MachineKind.ADVANCED_TRADER && !v.isBaby()) {
             MerchantOffers offers = v.getOffers();
+            boolean changed = false;
             for (int i = 0; i < offers.size(); i++) {
                 MerchantOffer offer = offers.get(i);
-                if (offer.getMaxUses() < Integer.MAX_VALUE) offers.set(i, Platform.unlimited(offer, v));
-                else if (offer.getUses() > 0) offer.resetUses();
+                if (offer.getMaxUses() < Integer.MAX_VALUE || (offer.getDemand() != 0 && TradeInterest.config.get() != TradeInterest.VANILLA)) {
+                    offers.set(i, Platform.unlimited(offer, v));
+                    changed = true;
+                } else if (offer.getUses() > 0) offer.resetUses();
+            }
+            if (changed) {
+                saveVillagerEntity();
+                setChanged();
             }
         }
         if (v.isBaby() || v.isTrading()) return;
@@ -152,6 +159,39 @@ public final class MachineEntity extends VersionedMachineEntity implements net.m
             case BRIBER -> bribe(v);
             default -> { }
         }
+    }
+
+    @Override public ItemStack removeVillager() {
+        surcharges = new int[0];
+        return super.removeVillager();
+    }
+
+    // A negative value marks an offer used today. Its increase is due at dawn.
+    void recordTrade(MerchantOffer offer) {
+        if (TradeInterest.config.get() != TradeInterest.REDUCED || !offer.getBaseCostA().is(Items.EMERALD)) return;
+        var offers = getVillagerEntity().getOffers();
+        int index = offers.indexOf(offer);
+        if (index < 0) return;
+        advanceDay(Platform.tradeDay(level));
+        if (index >= surcharges.length) surcharges = java.util.Arrays.copyOf(surcharges, offers.size());
+        if (surcharges[index] < 0) return;
+        surcharges[index] = -surcharges[index] - 1;
+        setChanged();
+    }
+
+    void advanceDay(long day) {
+        if (interestDay == day) return;
+        for (int i = 0; i < surcharges.length; i++) {
+            surcharges[i] = Math.min(64, Math.abs(surcharges[i]));
+        }
+        interestDay = day;
+        setChanged();
+    }
+
+    int surcharge(int index) {
+        if (TradeInterest.config.get() != TradeInterest.REDUCED || index >= surcharges.length) return 0;
+        int value = surcharges[index];
+        return value < 0 ? -value - 1 : value;
     }
 
     private void rerollInitial(EasyVillagerEntity v) {

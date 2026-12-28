@@ -1,6 +1,7 @@
 {
   "parent": "easy_villagers:block/auto_trader",
   "textures": {
+    "2": "minecraft:block/diamond_block",
     "back": "minecraft:block/diamond_block",
     "front": "minecraft:block/diamond_block"
   }

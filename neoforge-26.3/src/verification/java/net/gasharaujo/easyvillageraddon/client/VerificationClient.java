@@ -16,7 +16,7 @@ public final class VerificationClient {
     private static boolean configured, completedSearch, searchStarted;
     public static void install() { NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> tick()); }
     private static void tick() {
-        Minecraft mc = Minecraft.getInstance(); mc.getToastManager().clear();
+        Minecraft mc = Minecraft.getInstance(); mc.gui.toastManager().clear();
         if (++age > 6000) { System.err.println("ADDON_CLIENT_UI_FAILED timeout stage=" + stage); mc.stop(); return; }
         if (!configured && mc.options != null) {
             configured = true; mc.options.pauseOnLostFocus = false; mc.options.guiScale().set(3); mc.options.languageCode = "pt_br";
@@ -27,7 +27,7 @@ public final class VerificationClient {
         if (stage >= 20 && stage < 25) {
             mc.player.setYRot(stage == 20 ? 180F : 135F);
             mc.player.setXRot(stage == 20 ? 12F : 25F);
-            mc.options.hideGui = stage >= 21;
+            if (mc.gui.hud.isHidden() != (stage >= 21)) mc.gui.hud.toggle();
         }
         if (delay > 0) { delay--; return; }
         if (stage >= 25) { mc.stop(); return; }
@@ -52,7 +52,7 @@ public final class VerificationClient {
                 }
                 return;
             }
-            if (!(mc.screen instanceof MachineScreen screen)) return;
+            if (!(mc.gui.screen() instanceof MachineScreen screen)) return;
             var menu = screen.getMenu();
             if (!menu.state.hasVillager && menu.kind() != MachineKind.DESNEURALIZER) return;
             switch (stage) {
@@ -160,6 +160,6 @@ public final class VerificationClient {
     private static void filter(MachineScreen screen, String query) { screen.searchBox().setValue(query); screen.searchBox().setFocused(false); screen.containerTick(); }
     private static void command(Minecraft mc, String machine) { mc.player.connection.sendCommand("addon_ui_test " + machine); }
     private static void capture(Minecraft mc, String name) {
-        Screenshot.grab(mc.gameDirectory, name, mc.getMainRenderTarget(), 1, result -> System.out.println("ADDON_UI_SCREENSHOT " + name + " " + result.getString()));
+        Screenshot.grab(mc.gameDirectory, name, mc.gameRenderer.mainRenderTarget(), 1, result -> System.out.println("ADDON_UI_SCREENSHOT " + name + " " + result.getString()));
     }
 }

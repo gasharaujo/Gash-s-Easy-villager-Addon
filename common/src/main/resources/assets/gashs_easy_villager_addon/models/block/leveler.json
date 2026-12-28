@@ -1,6 +1,7 @@
 {
   "parent": "easy_villagers:block/auto_trader",
   "textures": {
+    "2": "minecraft:block/quartz_block_top",
     "back": "minecraft:block/quartz_block_top",
     "front": "minecraft:block/quartz_block_top"
   }

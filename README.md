@@ -8,7 +8,7 @@ Dependência obrigatória: [Easy Villagers](https://github.com/henkelmax/easy-vi
 
 ## Estado do projeto
 
-Versão `1.0.1`, com quatro blocos e telas específicas:
+Versão `1.0.2`, com quatro blocos e telas específicas:
 
 - **Advanced Trader:** escolhe uma troca de um villager de nível 1 sem XP e repete
   o sorteio normal do Minecraft até encontrá-la. Preserva o conjunto completo
@@ -33,6 +33,16 @@ Versão `1.0.1`, com quatro blocos e telas específicas:
   negociações pagas por tick. Se precisar de mais, continua no tick seguinte;
   falta de insumos, estoque esgotado ou saída cheia interrompem o processamento.
   Os insumos consumidos em tentativas anteriores não são reembolsados.
+
+O arquivo de configuração é `world/serverconfig/gashs_easy_villager_addon-server.toml`
+no Forge, `config/gashs_easy_villager_addon-server.toml` no NeoForge 1.21.1 e
+26.1.2 e `config/gashs_easy_villager_addon-synced.toml` no NeoForge 26.3.
+
+A opção de servidor `advancedTraderInterest` aceita `ZERO` (padrão, remove
+também a demanda acumulada), `VANILLA` (usa a demanda do Minecraft) e
+`REDUCED`. No modo reduzido, cada oferta usada que cobra esmeraldas no primeiro
+slot aumenta uma esmeralda na próxima virada do dia do jogo. Dias sem uso não
+aumentam o preço. O acréscimo fica no bloco até retirar o villager.
 
 O Advanced Trader faz até 32 sorteios naturais por tick. O Briber mantém seu
 intervalo de 400 ticks; o Desneuralizer processa um villager a cada 20 ticks.
@@ -149,6 +159,7 @@ ao quebrar a máquina, suas configurações são reiniciadas.
 | `forge-1.20.1` | 1.20.1 | Forge 47.4.10 | 17 |
 | `neoforge-1.21.1` | 1.21.1 | NeoForge 21.1.248 | 21 |
 | `neoforge-26.1.2` | 26.1.2 | NeoForge 26.1.2.98 | 25 |
+| `neoforge-26.3` | 26.3 | NeoForge 26.3.0.113 | 25 |
 
 Todos os intervalos de dependências nos metadados usam apenas um mínimo,
 no formato `[mínimo,)`, sem versão máxima. Isso não garante compatibilidade
@@ -186,7 +197,7 @@ do addon ao mesmo tempo.
 
 ## Integração contínua
 
-O GitHub Actions compila as três versões em cada push e pull request e
+O GitHub Actions compila as quatro versões em cada push e pull request e
 disponibiliza os JARs como artefatos da execução. Isso verifica a compilação;
 o carregamento em jogo deve ser validado separadamente.
 
